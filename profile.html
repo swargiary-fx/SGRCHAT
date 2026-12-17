@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+<title>SGR-CHAT | Profile</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080e18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 22px 16px 100px;
+}
+
+.header {
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  font-size: 25px;
+}
+
+.header p {
+  color: #8999aa;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.profile-card {
+  background: #131f2e;
+  border: 1px solid #263548;
+  border-radius: 18px;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  margin: auto;
+  background: #203c4b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #18c99a;
+  position: relative;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.edit-photo {
+  display: inline-block;
+  margin-top: 12px;
+  color: #18c99a;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.profile-card h2 {
+  margin-top: 16px;
+  font-size: 22px;
+}
+
+.profile-card p {
+  color: #8999aa;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 14px;
+  background: #123c34;
+  color: #18c99a;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.section {
+  margin-top: 25px;
+}
+
+.section-title {
+  color: #8999aa;
+  font-size: 13px;
+  margin-bottom: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-card {
+  background: #131f2e;
+  border: 1px solid #263548;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.info-row {
+  padding: 14px 0;
+  border-bottom: 1px solid #263548;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row label {
+  display: block;
+  font-size: 12px;
+  color: #8999aa;
+  margin-bottom: 7px;
+}
+
+.info-row p {
+  font-size: 15px;
+  word-break: break-word;
+}
+
+.edit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 10px;
+  background: #18c99a;
+  color: #061b17;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 380px;
+  background: #142334;
+  border: 1px solid #304357;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.modal-box h3 {
+  margin-bottom: 18px;
+}
+
+.modal-box input,
+.modal-box textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #34495c;
+  background: #0a1624;
+  color: white;
+  outline: none;
+  font-family: Arial;
+}
+
+.modal-box textarea {
+  resize: vertical;
+}
+
+.modal-box button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.save {
+  background: #18c99a;
+  color: #061b17;
+}
+
+.cancel {
+  background: #29394b;
+  color: white;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101a27;
+  border-top: 1px solid #263548;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 4px;
+}
+
+.bottom-nav a {
+  color: #8495a6;
+  text-decoration: none;
+  font-size: 11px;
+  text-align: center;
+}
+
+.bottom-nav a span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.bottom-nav a.active {
+  color: #18c99a;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header class="header">
+  <h2>My Profile</h2>
+  <p>Manage your personal information</p>
+</header>
+
+<section class="profile-card">
+
+  <div class="avatar" id="avatar">
+    U
+  </div>
+
+  <label class="edit-photo" for="photoInput">
+    📷 Change Profile Photo
+  </label>
+
+  <input
+    type="file"
+    id="photoInput"
+    accept="image/*"
+    hidden
+    onchange="changePhoto(event)"
+  >
+
+  <h2 id="displayName">Your Name</h2>
+  <p id="displayPhone">+91 XXXXX XXXXX</p>
+
+  <span class="status">● Active</span>
+
+</section>
+
+<section class="section">
+
+  <p class="section-title">Personal Information</p>
+
+  <div class="info-card">
+
+    <div class="info-row">
+      <label>Full Name</label>
+      <p id="nameInfo">Your Name</p>
+    </div>
+
+    <div class="info-row">
+      <label>Mobile Number</label>
+      <p id="phoneInfo">Not added</p>
+    </div>
+
+    <div class="info-row">
+      <label>Email Address</label>
+      <p id="emailInfo">Not added</p>
+    </div>
+
+    <div class="info-row">
+      <label>About</label>
+      <p id="aboutInfo">Hey there! I am using SGR-CHAT.</p>
+    </div>
+
+  </div>
+
+  <button class="edit-btn" onclick="openModal()">
+    Edit Profile
+  </button>
+
+</section>
+
+</main>
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="modal" id="editModal">
+
+  <div class="modal-box">
+
+    <h3>Edit Your Profile</h3>
+
+    <input id="editName" type="text"
+      placeholder="Full Name" maxlength="50">
+
+    <input id="editPhone" type="tel"
+      placeholder="Mobile Number" maxlength="10">
+
+    <input id="editEmail" type="email"
+      placeholder="Email Address">
+
+    <textarea id="editAbout"
+      placeholder="About Yourself"
+      maxlength="150"></textarea>
+
+    <button class="save" onclick="saveProfile()">
+      Save Changes
+    </button>
+
+    <button class="cancel" onclick="closeModal()">
+      Cancel
+    </button>
+
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+
+  <a href="dashboard.html"><span>⌂</span>Chats</a>
+  <a href="contacts.html"><span>♙</span>Contacts</a>
+  <a href="groups.html"><span>♧</span>Groups</a>
+  <a href="calls.html"><span>☎</span>Calls</a>
+  <a href="profile.html" class="active"><span>◉</span>Profile</a>
+
+</nav>
+
+<script>
+
+function openModal() {
+
+  document.getElementById("editName").value =
+    document.getElementById("nameInfo").textContent === "Your Name"
+    ? "" : document.getElementById("nameInfo").textContent;
+
+  document.getElementById("editPhone").value =
+    document.getElementById("phoneInfo").textContent === "Not added"
+    ? "" : document.getElementById("phoneInfo").textContent;
+
+  document.getElementById("editEmail").value =
+    document.getElementById("emailInfo").textContent === "Not added"
+    ? "" : document.getElementById("emailInfo").textContent;
+
+  document.getElementById("editAbout").value =
+    document.getElementById("aboutInfo").textContent;
+
+  document.getElementById("editModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("editModal").style.display = "none";
+}
+
+function saveProfile() {
+
+  const name = document.getElementById("editName").value.trim();
+  const phone = document.getElementById("editPhone").value.trim();
+  const email = document.getElementById("editEmail").value.trim();
+  const about = document.getElementById("editAbout").value.trim();
+
+  if (!name) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  if (phone && !/^[0-9]{10}$/.test(phone)) {
+    alert("Enter a valid 10 digit mobile number.");
+    return;
+  }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Enter a valid email address.");
+    return;
+  }
+
+  document.getElementById("displayName").textContent = name;
+  document.getElementById("nameInfo").textContent = name;
+
+  document.getElementById("displayPhone").textContent =
+    phone ? "+91 " + phone : "Not added";
+
+  document.getElementById("phoneInfo").textContent =
+    phone || "Not added";
+
+  document.getElementById("emailInfo").textContent =
+    email || "Not added";
+
+  document.getElementById("aboutInfo").textContent =
+    about || "Hey there! I am using SGR-CHAT.";
+
+  document.getElementById("avatar").textContent =
+    name.charAt(0).toUpperCase();
+
+  closeModal();
+
+  alert("Profile updated successfully!");
+}
+
+function changePhoto(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert("Image must be smaller than 2 MB.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    const avatar = document.getElementById("avatar");
+
+    const img = document.createElement("img");
+    img.src = e.target.result;
+    img.alt = "Profile photo";
+
+    avatar.replaceChildren(img);
+  };
+
+  reader.readAsDataURL(file);
+}
+
+</script>
+
+</body>
+</html>
