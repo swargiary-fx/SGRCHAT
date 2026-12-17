@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+<title>SGR-CHAT | Calls</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080e18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 16px 100px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  font-size: 25px;
+}
+
+.header p {
+  color: #8999aa;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.new-call {
+  background: #18c99a;
+  color: #061b17;
+  border: none;
+  padding: 13px 16px;
+  border-radius: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #263548;
+  background: #131f2e;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 25px;
+}
+
+.tab {
+  padding: 11px 18px;
+  border: 1px solid #263548;
+  border-radius: 25px;
+  background: #111d2a;
+  color: #aab7c5;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: #18c99a;
+  color: #061b17;
+  font-weight: bold;
+}
+
+.section-title {
+  color: #8999aa;
+  font-size: 13px;
+  margin-bottom: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.call-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #1d2b3a;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #203c4b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.call-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.call-info h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.call-info p {
+  color: #8999aa;
+  font-size: 12px;
+}
+
+.call-info .missed {
+  color: #ff6575;
+}
+
+.call-info .incoming {
+  color: #18c99a;
+}
+
+.call-actions {
+  display: flex;
+  gap: 13px;
+}
+
+.call-actions button {
+  background: none;
+  border: none;
+  color: #18c99a;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  color: #8999aa;
+  padding: 35px 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101a27;
+  border-top: 1px solid #263548;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 4px;
+  z-index: 5;
+}
+
+.bottom-nav a {
+  color: #8495a6;
+  text-decoration: none;
+  font-size: 11px;
+  text-align: center;
+}
+
+.bottom-nav a span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.bottom-nav a.active {
+  color: #18c99a;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 360px;
+  padding: 25px;
+  background: #142334;
+  border: 1px solid #304357;
+  border-radius: 18px;
+}
+
+.modal-box h3 {
+  margin-bottom: 18px;
+}
+
+.modal-box input,
+.modal-box select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #34495c;
+  background: #0a1624;
+  color: white;
+  outline: none;
+}
+
+.modal-box button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #18c99a;
+  color: #061b17;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media(max-width:480px) {
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .new-call {
+    padding: 11px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div>
+      <h2>Calls</h2>
+      <p>Stay connected with everyone</p>
+    </div>
+
+    <button class="new-call" onclick="openModal()">
+      + New Call
+    </button>
+  </header>
+
+  <input
+    type="search"
+    class="search"
+    id="searchInput"
+    placeholder="🔍 Search call history..."
+    oninput="filterCalls()"
+  >
+
+  <div class="tabs">
+    <button class="tab active"
+      onclick="setFilter('all',this)">All</button>
+
+    <button class="tab"
+      onclick="setFilter('incoming',this)">Incoming</button>
+
+    <button class="tab"
+      onclick="setFilter('outgoing',this)">Outgoing</button>
+
+    <button class="tab"
+      onclick="setFilter('missed',this)">Missed</button>
+  </div>
+
+  <p class="section-title">Recent Calls</p>
+
+  <div id="callList">
+
+    <div class="call-card"
+      data-name="alex john"
+      data-type="incoming">
+
+      <div class="avatar">A</div>
+
+      <div class="call-info">
+        <h3>Alex John</h3>
+        <p class="incoming">↙ Incoming Audio Call</p>
+        <p>Today, 10:30 AM · 12 min</p>
+      </div>
+
+      <div class="call-actions">
+        <button onclick="startCall('Alex John','audio')">☎</button>
+        <button onclick="startCall('Alex John','video')">▣</button>
+      </div>
+    </div>
+
+    <div class="call-card"
+      data-name="sarah smith"
+      data-type="outgoing">
+
+      <div class="avatar">S</div>
+
+      <div class="call-info">
+        <h3>Sarah Smith</h3>
+        <p class="incoming">↗ Outgoing Video Call</p>
+        <p>Today, 09:15 AM · 25 min</p>
+      </div>
+
+      <div class="call-actions">
+        <button onclick="startCall('Sarah Smith','audio')">☎</button>
+        <button onclick="startCall('Sarah Smith','video')">▣</button>
+      </div>
+    </div>
+
+    <div class="call-card"
+      data-name="mark david"
+      data-type="missed">
+
+      <div class="avatar">M</div>
+
+      <div class="call-info">
+        <h3>Mark David</h3>
+        <p class="missed">↙ Missed Audio Call</p>
+        <p>Yesterday, 08:45 PM</p>
+      </div>
+
+      <div class="call-actions">
+        <button onclick="startCall('Mark David','audio')">☎</button>
+        <button onclick="startCall('Mark David','video')">▣</button>
+      </div>
+    </div>
+
+    <div class="call-card"
+      data-name="emma wilson"
+      data-type="outgoing">
+
+      <div class="avatar">E</div>
+
+      <div class="call-info">
+        <h3>Emma Wilson</h3>
+        <p class="incoming">↗ Outgoing Audio Call</p>
+        <p>Yesterday, 06:20 PM · 8 min</p>
+      </div>
+
+      <div class="call-actions">
+        <button onclick="startCall('Emma Wilson','audio')">☎</button>
+        <button onclick="startCall('Emma Wilson','video')">▣</button>
+      </div>
+    </div>
+
+    <div class="call-card"
+      data-name="james brown"
+      data-type="missed">
+
+      <div class="avatar">J</div>
+
+      <div class="call-info">
+        <h3>James Brown</h3>
+        <p class="missed">↙ Missed Video Call</p>
+        <p>Yesterday, 04:10 PM</p>
+      </div>
+
+      <div class="call-actions">
+        <button onclick="startCall('James Brown','audio')">☎</button>
+        <button onclick="startCall('James Brown','video')">▣</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    No calls found.
+  </div>
+
+</main>
+
+<!-- NEW CALL MODAL -->
+
+<div class="modal" id="callModal">
+  <div class="modal-box">
+
+    <h3>Start New Call</h3>
+
+    <input
+      type="text"
+      id="callName"
+      placeholder="Enter Contact Name"
+    >
+
+    <select id="callType">
+      <option value="audio">Audio Call</option>
+      <option value="video">Video Call</option>
+    </select>
+
+    <button onclick="newCall()">Continue</button>
+
+    <button onclick="closeModal()"
+      style="background:#29394b;color:white">
+      Cancel
+    </button>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+  <a href="dashboard.html">
+    <span>⌂</span>Chats
+  </a>
+
+  <a href="contacts.html">
+    <span>♙</span>Contacts
+  </a>
+
+  <a href="groups.html">
+    <span>♧</span>Groups
+  </a>
+
+  <a href="calls.html" class="active">
+    <span>☎</span>Calls
+  </a>
+
+  <a href="profile.html">
+    <span>◉</span>Profile
+  </a>
+
+</nav>
+
+<script>
+
+let currentFilter = "all";
+
+function filterCalls() {
+  const query = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const calls = document.querySelectorAll(".call-card");
+  let visible = 0;
+
+  calls.forEach(call => {
+
+    const name = call.dataset.name;
+    const type = call.dataset.type;
+
+    const matchesSearch = name.includes(query);
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      currentFilter === type;
+
+    const show = matchesSearch && matchesFilter;
+
+    call.style.display = show ? "flex" : "none";
+
+    if (show) visible++;
+
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+function setFilter(filter, button) {
+
+  currentFilter = filter;
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  filterCalls();
+}
+
+function openModal() {
+  document.getElementById("callModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("callModal").style.display = "none";
+}
+
+function newCall() {
+
+  const name = document
+    .getElementById("callName")
+    .value.trim();
+
+  const type = document
+    .getElementById("callType").value;
+
+  if (!name) {
+    alert("Please enter a contact name.");
+    return;
+  }
+
+  closeModal();
+
+  startCall(name, type);
+}
+
+function startCall(name, type) {
+
+  alert(
+    type.toUpperCase() +
+    " call with " + name +
+    " will work after real-time calling integration."
+  );
+
+}
+
+</script>
+
+</body>
+</html>
