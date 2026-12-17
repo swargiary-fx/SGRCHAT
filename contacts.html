@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+<title>SGR-CHAT | Contacts</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080e18;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 18px 100px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  font-size: 25px;
+}
+
+.header p {
+  color: #8b9aaa;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.add-btn {
+  background: #18c99a;
+  color: #061b17;
+  border: none;
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search-box {
+  width: 100%;
+  padding: 16px;
+  background: #131f2e;
+  border: 1px solid #263548;
+  border-radius: 12px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-bottom: 25px;
+}
+
+.tab {
+  padding: 11px 18px;
+  border: 1px solid #263548;
+  border-radius: 25px;
+  background: #111d2a;
+  color: #aab7c5;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: #18c99a;
+  color: #061b17;
+  font-weight: bold;
+}
+
+.section-title {
+  color: #8b9aaa;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 10px;
+  border-bottom: 1px solid #1c2938;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #203c4b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  font-weight: bold;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.online-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: #18d69f;
+  border: 2px solid #080e18;
+  border-radius: 50%;
+  right: 0;
+  bottom: 1px;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.contact-info p {
+  font-size: 12px;
+  color: #8797a8;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 15px;
+  font-size: 20px;
+}
+
+.contact-actions button {
+  border: none;
+  background: none;
+  color: #aab7c5;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.contact-actions .favorite {
+  color: #f4c542;
+}
+
+.empty {
+  text-align: center;
+  color: #8190a0;
+  padding: 35px 10px;
+  display: none;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101a27;
+  border-top: 1px solid #263548;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 4px;
+  z-index: 5;
+}
+
+.bottom-nav a {
+  color: #8495a6;
+  text-decoration: none;
+  font-size: 11px;
+  text-align: center;
+}
+
+.bottom-nav a span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.bottom-nav a.active {
+  color: #18c99a;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 350px;
+  padding: 25px;
+  background: #142334;
+  border: 1px solid #304357;
+  border-radius: 18px;
+}
+
+.modal-box h3 {
+  margin-bottom: 18px;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #34495c;
+  background: #0a1624;
+  color: white;
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save {
+  background: #18c99a;
+  color: #061b17;
+}
+
+.cancel {
+  background: #29394b;
+  color: white;
+}
+
+@media(max-width: 480px) {
+  .container {
+    padding: 18px 13px 100px;
+  }
+
+  .header h2 {
+    font-size: 22px;
+  }
+
+  .add-btn {
+    padding: 11px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div>
+      <h2>My Contacts</h2>
+      <p>Connect with your people</p>
+    </div>
+    <button class="add-btn" onclick="openModal()">
+      + Add Contact
+    </button>
+  </header>
+
+  <input
+    type="search"
+    class="search-box"
+    id="searchInput"
+    placeholder="🔍 Search contacts..."
+    oninput="filterContacts()"
+  >
+
+  <div class="tabs">
+    <button class="tab active"
+      onclick="setFilter('all',this)">All Contacts</button>
+
+    <button class="tab"
+      onclick="setFilter('online',this)">Online</button>
+
+    <button class="tab"
+      onclick="setFilter('favorite',this)">★ Favorites</button>
+  </div>
+
+  <p class="section-title" id="listTitle">All Contacts</p>
+
+  <div id="contactList">
+
+    <div class="contact" data-name="alex john"
+      data-online="true" data-favorite="true">
+      <div class="avatar">A<span class="online-dot"></span></div>
+      <div class="contact-info">
+        <h3>Alex John</h3>
+        <p>Online</p>
+      </div>
+      <div class="contact-actions">
+        <button onclick="callContact('Alex John')">☎</button>
+        <button class="favorite" onclick="toggleFavorite(this)">★</button>
+      </div>
+    </div>
+
+    <div class="contact" data-name="sarah smith"
+      data-online="true" data-favorite="false">
+      <div class="avatar">S<span class="online-dot"></span></div>
+      <div class="contact-info">
+        <h3>Sarah Smith</h3>
+        <p>Online</p>
+      </div>
+      <div class="contact-actions">
+        <button onclick="callContact('Sarah Smith')">☎</button>
+        <button onclick="toggleFavorite(this)">☆</button>
+      </div>
+    </div>
+
+    <div class="contact" data-name="mark david"
+      data-online="false" data-favorite="false">
+      <div class="avatar">M</div>
+      <div class="contact-info">
+        <h3>Mark David</h3>
+        <p>Last seen recently</p>
+      </div>
+      <div class="contact-actions">
+        <button onclick="callContact('Mark David')">☎</button>
+        <button onclick="toggleFavorite(this)">☆</button>
+      </div>
+    </div>
+
+    <div class="contact" data-name="emma wilson"
+      data-online="true" data-favorite="false">
+      <div class="avatar">E<span class="online-dot"></span></div>
+      <div class="contact-info">
+        <h3>Emma Wilson</h3>
+        <p>Online</p>
+      </div>
+      <div class="contact-actions">
+        <button onclick="callContact('Emma Wilson')">☎</button>
+        <button onclick="toggleFavorite(this)">☆</button>
+      </div>
+    </div>
+
+    <div class="contact" data-name="james brown"
+      data-online="false" data-favorite="true">
+      <div class="avatar">J</div>
+      <div class="contact-info">
+        <h3>James Brown</h3>
+        <p>Last seen yesterday</p>
+      </div>
+      <div class="contact-actions">
+        <button onclick="callContact('James Brown')">☎</button>
+        <button class="favorite" onclick="toggleFavorite(this)">★</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    No contacts found.
+  </div>
+
+</main>
+
+<!-- ADD CONTACT MODAL -->
+
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <h3>Add New Contact</h3>
+
+    <input id="newName" type="text"
+      placeholder="Full Name">
+
+    <input id="newPhone" type="tel"
+      placeholder="10 Digit Mobile Number"
+      maxlength="10">
+
+    <div class="modal-buttons">
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+      <button class="save" onclick="addContact()">Save Contact</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+  <a href="dashboard.html"><span>⌂</span>Chats</a>
+  <a href="contacts.html" class="active"><span>♙</span>Contacts</a>
+  <a href="groups.html"><span>♧</span>Groups</a>
+  <a href="calls.html"><span>☎</span>Calls</a>
+  <a href="profile.html"><span>◉</span>Profile</a>
+</nav>
+
+<script>
+
+let currentFilter = "all";
+
+function filterContacts() {
+  const query = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  const contacts = document.querySelectorAll(".contact");
+  let visible = 0;
+
+  contacts.forEach(contact => {
+    const name = contact.dataset.name;
+    const online = contact.dataset.online === "true";
+    const favorite = contact.dataset.favorite === "true";
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      (currentFilter === "online" && online) ||
+      (currentFilter === "favorite" && favorite);
+
+    const matchesSearch = name.includes(query);
+
+    const show = matchesFilter && matchesSearch;
+
+    contact.style.display = show ? "flex" : "none";
+
+    if (show) visible++;
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+function setFilter(filter, button) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.getElementById("listTitle").textContent =
+    filter === "all" ? "All Contacts" :
+    filter === "online" ? "Online Contacts" :
+    "Favorite Contacts";
+
+  filterContacts();
+}
+
+function toggleFavorite(button) {
+  const contact = button.closest(".contact");
+
+  const isFavorite =
+    contact.dataset.favorite === "true";
+
+  contact.dataset.favorite = String(!isFavorite);
+
+  button.textContent = isFavorite ? "☆" : "★";
+
+  button.classList.toggle("favorite", !isFavorite);
+
+  filterContacts();
+}
+
+function openModal() {
+  document.getElementById("addModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("addModal").style.display = "none";
+}
+
+function addContact() {
+  const name = document.getElementById("newName").value.trim();
+  const phone = document.getElementById("newPhone").value.trim();
+
+  if (!name || !/^[0-9]{10}$/.test(phone)) {
+    alert("Enter a valid name and 10 digit mobile number.");
+    return;
+  }
+
+  const contact = document.createElement("div");
+  contact.className = "contact";
+  contact.dataset.name = name.toLowerCase();
+  contact.dataset.online = "false";
+  contact.dataset.favorite = "false";
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = name.charAt(0).toUpperCase();
+
+  const info = document.createElement("div");
+  info.className = "contact-info";
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  const description = document.createElement("p");
+  description.textContent = phone;
+
+  info.append(heading, description);
+
+  const actions = document.createElement("div");
+  actions.className = "contact-actions";
+
+  const call = document.createElement("button");
+  call.textContent = "☎";
+  call.onclick = () => callContact(name);
+
+  const star = document.createElement("button");
+  star.textContent = "☆";
+  star.onclick = () => toggleFavorite(star);
+
+  actions.append(call, star);
+  contact.append(avatar, info, actions);
+
+  document.getElementById("contactList").appendChild(contact);
+
+  document.getElementById("newName").value = "";
+  document.getElementById("newPhone").value = "";
+
+  closeModal();
+  filterContacts();
+
+  alert("Contact added successfully!");
+}
+
+function callContact(name) {
+  alert("Calling feature will be connected later: " + name);
+}
+
+</script>
+
+</body>
+</html>
