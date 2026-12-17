@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | SGR-CHAT</title>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      background: #171526;
+      border: 1px solid #302b48;
+    }
+
+    .auth-logo {
+      text-align: center;
+      color: #a78bfa;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .auth-card h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .auth-card p {
+      text-align: center;
+      color: #aaa5bd;
+      margin-bottom: 25px;
+    }
+
+    .auth-card label {
+      display: block;
+      color: white;
+      margin: 15px 0 8px;
+    }
+
+    .auth-card input,
+    .auth-card select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #39334f;
+      background: #211e32;
+      color: white;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .phone-input {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phone-input select {
+      width: 105px;
+    }
+
+    .phone-input input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .continue-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 10px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #aaa5bd;
+    }
+
+    .auth-footer a {
+      color: #a78bfa;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="auth-page">
+    <div class="auth-card">
+
+      <div class="auth-logo">SGR-CHAT</div>
+
+      <h2>Create Account</h2>
+      <p>Join SGR-CHAT and connect with people.</p>
+
+      <form id="registerForm">
+
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your full name"
+          required
+        >
+
+        <label for="phone">Mobile Number</label>
+
+        <div class="phone-input">
+          <select id="countryCode">
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+971">🇦🇪 +971</option>
+          </select>
+
+          <input
+            type="tel"
+            id="phone"
+            placeholder="10-digit mobile number"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            required
+          >
+        </div>
+
+        <button type="submit" class="continue-btn">
+          Create Account
+        </button>
+
+      </form>
+
+      <div class="auth-footer">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/auth.js"></script>
+</body>
+</html>
