@@ -1,0 +1,283 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0b0b14;
+  --surface: #151522;
+  --surface2: #1c1c2c;
+  --primary: #8b5cf6;
+  --text: #ffffff;
+  --muted: #9696aa;
+  --border: rgba(255,255,255,0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: auto;
+  padding-bottom: 85px;
+  background: var(--bg);
+}
+
+.topbar {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.top-actions button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: white;
+  font-size: 18px;
+}
+
+.main-content {
+  padding: 25px 18px;
+}
+
+.main-content h1 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin-top: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.search-box {
+  height: 49px;
+  margin-top: 24px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+.status-section,
+.chats-section {
+  margin-top: 30px;
+}
+
+.status-section h3,
+.section-heading h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.status-list {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 18px 2px;
+}
+
+.status-item {
+  min-width: 55px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.status-avatar,
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #4f46e5);
+  color: white;
+  font-weight: 700;
+}
+
+.status-avatar {
+  width: 54px;
+  height: 54px;
+  margin: auto auto 8px;
+  border: 2px solid #a78bfa;
+  font-size: 19px;
+}
+
+.status-avatar.own {
+  background: var(--surface2);
+  border: 2px dashed var(--primary);
+  font-size: 27px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-heading span {
+  color: var(--primary);
+  font-size: 12px;
+}
+
+.chat-item {
+  min-height: 79px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 3px;
+  border-bottom: 1px solid var(--border);
+}
+
+.avatar {
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.chat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-info h4 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.chat-info p {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.chat-meta small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.unread {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 600px;
+  height: 72px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #151522;
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.bottom-nav a span {
+  font-size: 10px;
+}
+
+.bottom-nav a.active {
+  color: #a78bfa;
+}
+
+@media (min-width: 601px) {
+  body {
+    background: #07070c;
+  }
+
+  .app {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+}
