@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGR-CHAT | Connect Freely</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #080e18;
+      color: #f5f8fc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 75px;
+      padding: 0 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1d2a3b;
+      background: #0c1522;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #18c99a;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #b9c5d3;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #18c99a;
+    }
+
+    .login-btn {
+      border: 1px solid #18c99a;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #18c99a !important;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background:
+        radial-gradient(ellipse at top, #123b37 0%, transparent 55%);
+    }
+
+    .hero-content {
+      max-width: 750px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 30px;
+      background: #122c2b;
+      color: #18c99a;
+      font-size: 12px;
+      margin-bottom: 25px;
+      border: 1px solid #245448;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: #18c99a;
+    }
+
+    .hero p {
+      color: #9baabd;
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 590px;
+      margin: 0 auto 32px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 27px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .primary {
+      background: #18c99a;
+      color: #06130f;
+    }
+
+    .secondary {
+      color: white;
+      border: 1px solid #35465b;
+      background: #111c2b;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .features {
+      padding: 65px 7%;
+      background: #0b1421;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #8998aa;
+      font-size: 14px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .feature-card {
+      background: #111c2b;
+      border: 1px solid #223248;
+      border-radius: 15px;
+      padding: 27px 22px;
+      transition: .2s;
+    }
+
+    .feature-card:hover {
+      border-color: #18c99a;
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .feature-card p {
+      color: #8998aa;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 65px 20px;
+      background: #0c1925;
+    }
+
+    .cta h2 {
+      font-size: 29px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #91a0b1;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 25px 7%;
+      text-align: center;
+      color: #718095;
+      border-top: 1px solid #1d2a3b;
+      font-size: 12px;
+      background: #080e18;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        padding: 0 5%;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .features {
+        padding: 50px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">SGR-<span>CHAT</span></div>
+
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+
+      <div class="tag">✦ YOUR SPACE. YOUR CONNECTION.</div>
+
+      <h1>Connect with people.<br>
+        <span>Chat without limits.</span>
+      </h1>
+
+      <p>
+        Welcome to SGR-CHAT, a modern messaging experience
+        designed to bring people closer through simple,
+        fast and convenient communication.
+      </p>
+
+      <div class="actions">
+        <a href="register.html" class="btn primary">
+          Get Started →
+        </a>
+
+        <a href="login.html" class="btn secondary">
+          Login to Account
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="features" id="features">
+
+    <div class="section-heading">
+      <h2>Everything in One Place</h2>
+      <p>Explore the communication features of SGR-CHAT.</p>
+    </div>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Private Chats</h3>
+        <p>Connect with people through personal conversations.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>Group Chats</h3>
+        <p>Bring friends and communities together in groups.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <h3>Voice & Video Calls</h3>
+        <p>Stay connected through voice and video communication.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Notifications</h3>
+        <p>Stay updated with your conversations and activities.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Start Your Connection Today</h2>
+    <p>Create your SGR-CHAT account and explore the experience.</p>
+    <a href="register.html" class="btn primary">Create Free Account →</a>
+  </section>
+
+  <footer>
+    © 2026 SGR-CHAT. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
