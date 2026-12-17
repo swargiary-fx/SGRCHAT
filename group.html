@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+
+<title>SGR-CHAT | Groups</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080e18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 22px 16px 100px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  font-size: 25px;
+}
+
+.header p {
+  color: #8999aa;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.create-btn {
+  background: #18c99a;
+  color: #061b17;
+  border: none;
+  padding: 13px 15px;
+  border-radius: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.search {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #263548;
+  background: #131f2e;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: #131f2e;
+  border: 1px solid #263548;
+  border-radius: 13px;
+  padding: 17px;
+}
+
+.stat-card h3 {
+  font-size: 23px;
+  color: #18c99a;
+}
+
+.stat-card p {
+  color: #8b9aaa;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.section-title {
+  font-size: 13px;
+  color: #8999aa;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.group-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #111d2a;
+  border: 1px solid #1d2c3c;
+  padding: 15px 12px;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.group-card:hover {
+  background: #17283a;
+}
+
+.group-avatar {
+  width: 52px;
+  height: 52px;
+  background: #203d4a;
+  color: #18c99a;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.group-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.group-info h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.group-info p {
+  font-size: 12px;
+  color: #8b9aaa;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-meta {
+  color: #18c99a;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  color: #8999aa;
+  display: none;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101a27;
+  border-top: 1px solid #263548;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 4px;
+  z-index: 5;
+}
+
+.bottom-nav a {
+  color: #8495a6;
+  text-decoration: none;
+  font-size: 11px;
+  text-align: center;
+}
+
+.bottom-nav a span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.bottom-nav a.active {
+  color: #18c99a;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 10;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 380px;
+  background: #142334;
+  border: 1px solid #304357;
+  padding: 24px;
+  border-radius: 17px;
+}
+
+.modal-box h3 {
+  margin-bottom: 18px;
+}
+
+.modal-box input,
+.modal-box textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 9px;
+  border: 1px solid #34495c;
+  background: #0a1624;
+  color: white;
+  outline: none;
+  font-family: Arial;
+}
+
+.modal-box textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.save {
+  background: #18c99a;
+  color: #061b17;
+}
+
+.cancel {
+  background: #29394b;
+  color: white;
+}
+
+@media(max-width: 480px) {
+  .header h2 {
+    font-size: 21px;
+  }
+
+  .create-btn {
+    padding: 11px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div>
+      <h2>My Groups</h2>
+      <p>Connect and chat together</p>
+    </div>
+
+    <button class="create-btn" onclick="openModal()">
+      + Create Group
+    </button>
+  </header>
+
+  <input
+    type="search"
+    id="searchInput"
+    class="search"
+    placeholder="🔍 Search groups..."
+    oninput="searchGroups()"
+  >
+
+  <div class="stats">
+    <div class="stat-card">
+      <h3 id="groupCount">3</h3>
+      <p>Total Groups</p>
+    </div>
+
+    <div class="stat-card">
+      <h3 id="memberCount">45</h3>
+      <p>Total Members (Demo)</p>
+    </div>
+  </div>
+
+  <p class="section-title">Your Groups</p>
+
+  <div id="groupList">
+
+    <div class="group-card"
+      data-name="friends forever"
+      data-members="12">
+
+      <div class="group-avatar">👥</div>
+
+      <div class="group-info">
+        <h3>Friends Forever</h3>
+        <p>Alex: See you tomorrow!</p>
+      </div>
+
+      <div class="group-meta">12 Members</div>
+    </div>
+
+    <div class="group-card"
+      data-name="project team"
+      data-members="18">
+
+      <div class="group-avatar">💼</div>
+
+      <div class="group-info">
+        <h3>Project Team</h3>
+        <p>Emma: Meeting at 5 PM.</p>
+      </div>
+
+      <div class="group-meta">18 Members</div>
+    </div>
+
+    <div class="group-card"
+      data-name="college friends"
+      data-members="15">
+
+      <div class="group-avatar">🎓</div>
+
+      <div class="group-info">
+        <h3>College Friends</h3>
+        <p>James: Assignment completed.</p>
+      </div>
+
+      <div class="group-meta">15 Members</div>
+    </div>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    No groups found.
+  </div>
+
+</main>
+
+<!-- CREATE GROUP MODAL -->
+
+<div class="modal" id="groupModal">
+
+  <div class="modal-box">
+
+    <h3>Create New Group</h3>
+
+    <input
+      type="text"
+      id="groupName"
+      placeholder="Enter Group Name"
+      maxlength="40"
+    >
+
+    <textarea
+      id="groupDescription"
+      placeholder="Group Description (Optional)"
+      maxlength="150"
+    ></textarea>
+
+    <div class="modal-buttons">
+      <button class="cancel" onclick="closeModal()">
+        Cancel
+      </button>
+
+      <button class="save" onclick="createGroup()">
+        Create
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+  <a href="dashboard.html">
+    <span>⌂</span>Chats
+  </a>
+
+  <a href="contacts.html">
+    <span>♙</span>Contacts
+  </a>
+
+  <a href="groups.html" class="active">
+    <span>♧</span>Groups
+  </a>
+
+  <a href="calls.html">
+    <span>☎</span>Calls
+  </a>
+
+  <a href="profile.html">
+    <span>◉</span>Profile
+  </a>
+</nav>
+
+<script>
+
+function searchGroups() {
+  const query = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const groups = document.querySelectorAll(".group-card");
+  let visible = 0;
+
+  groups.forEach(group => {
+    const name = group.dataset.name;
+
+    const show = name.includes(query);
+
+    group.style.display = show ? "flex" : "none";
+
+    if (show) visible++;
+  });
+
+  document.getElementById("emptyMessage").style.display =
+    visible === 0 ? "block" : "none";
+}
+
+function openModal() {
+  document.getElementById("groupModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("groupModal").style.display = "none";
+}
+
+function createGroup() {
+  const name = document
+    .getElementById("groupName").value.trim();
+
+  const description = document
+    .getElementById("groupDescription").value.trim();
+
+  if (!name) {
+    alert("Please enter a group name.");
+    return;
+  }
+
+  const card = document.createElement("div");
+
+  card.className = "group-card";
+  card.dataset.name = name.toLowerCase();
+  card.dataset.members = "1";
+
+  const avatar = document.createElement("div");
+  avatar.className = "group-avatar";
+  avatar.textContent = "👥";
+
+  const info = document.createElement("div");
+  info.className = "group-info";
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  const detail = document.createElement("p");
+  detail.textContent = description || "New group created";
+
+  info.append(heading, detail);
+
+  const meta = document.createElement("div");
+  meta.className = "group-meta";
+  meta.textContent = "1 Member";
+
+  card.append(avatar, info, meta);
+
+  document.getElementById("groupList").prepend(card);
+
+  document.getElementById("groupName").value = "";
+  document.getElementById("groupDescription").value = "";
+
+  closeModal();
+  updateStats();
+  searchGroups();
+
+  alert("Group created successfully!");
+}
+
+function updateStats() {
+  const groups = document.querySelectorAll(".group-card");
+
+  let members = 0;
+
+  groups.forEach(group => {
+    members += Number(group.dataset.members || 1);
+  });
+
+  document.getElementById("groupCount").textContent =
+    groups.length;
+
+  document.getElementById("memberCount").textContent =
+    members;
+}
+
+updateStats();
+
+</script>
+
+</body>
+</html>
